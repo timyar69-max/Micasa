@@ -6,4 +6,4 @@
 - `config.js` — ссылка на сервер брони и список роликов.
 - `backend/Code.gs` — сервер на Google Таблице; инструкция: `backend/УСТАНОВКА.md`.
 
-Хостинг: GitHub Pages (Settings → Pages → Deploy from branch → main / root).
+Хостинг: Netlify (https://micasa-residence.netlify.app), собирается из ветки main автоматически.
