@@ -862,35 +862,108 @@ const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(62,1,.1,400);
 const M=(c,o={})=>new T3.MeshStandardMaterial({color:c,roughness:o.r??.85,metalness:o.m??0,transparent:o.t!=null,opacity:o.t??1,emissive:o.e??0,emissiveIntensity:o.ei??0});
 const solids=[],floors=[];
 function B(w,h,d,x,y,z,mat,solid,cast=true){const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);m.position.set(x,y+h/2,z);m.castShadow=cast;m.receiveShadow=true;sc.add(m);if(solid)solids.push([x-w/2,x+w/2,z-d/2,z+d/2]);return m}
-const C={hedge:M(0x3d6b35),grass:M(0x5f8f45),deck:M(0xb98a5a,{r:.7}),wood:M(0x6b4a32),white:M(0xf4f1ea,{r:.6}),stone:M(0xd8d2c6),dark:M(0x1c1a18,{r:.5}),
- glass:M(0xbfe3ee,{t:.22,r:.1,m:.2}),water:M(0x2fb0d6,{r:.15,m:.1,e:0x1aa6d0,ei:.05}),fire:M(0x331a08,{e:0xff7a1a,ei:1.4}),sofa:M(0xe9e1d3),
- leaf:M(0x3f6e3a),leaf2:M(0x557f43),bed:M(0xf7f4ee),warm:M(0xffffff,{e:0xffd9a0,ei:0}),cush:M(0x3fb6d3)};
-// ground & plot
+// ---------- textures (по фото)
+const TX=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);t.wrapS=t.wrapT=T3.RepeatWrapping;t.encoding=T3.sRGBEncoding;t.anisotropy=4;return t};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const noise=(base,cols,n,sz)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<n;i++){x.fillStyle=cols[i%cols.length];x.fillRect(rnd(0,w),rnd(0,h),rnd(1,sz),rnd(1,sz*2))}};
+const tGrass=TX(256,256,noise('#2f5728',['#3a6a30','#264a21','#43763a','#2a4f24'],5000,2));
+const tHedge=TX(256,256,noise('#2f6a2c',['#3f8238','#24561f','#4d913f','#1f4a1b'],7000,3));
+const tSlat=TX(128,64,(x,w,h)=>{for(let i=0;i<w;i+=8){x.fillStyle=i%16?'#8f9497':'#7c8184';x.fillRect(i,0,7,h);x.fillStyle='#55595c';x.fillRect(i+7,0,1,h)}});
+const tDeck=TX(256,256,(x,w,h)=>{for(let i=0;i<h;i+=16){x.fillStyle=`hsl(${rnd(24,30)},${rnd(42,52)}%,${rnd(46,54)}%)`;x.fillRect(0,i,w,15);x.fillStyle='#5a3b22';x.fillRect(0,i+15,w,1);for(let k=0;k<6;k++){x.fillStyle='rgba(80,50,25,.15)';x.fillRect(rnd(0,w),i+rnd(2,13),rnd(20,80),1)}}});
+const tBrick=TX(256,128,(x,w,h)=>{x.fillStyle='#4a2418';x.fillRect(0,0,w,h);for(let r=0;r<h/16;r++)for(let c=-1;c<w/32+1;c++){x.fillStyle=`hsl(${rnd(10,18)},${rnd(45,58)}%,${rnd(30,40)}%)`;x.fillRect(c*32+(r%2)*16+1,r*16+1,30,14)}});
+const tSiding=TX(64,128,(x,w,h)=>{for(let i=0;i<h;i+=10){x.fillStyle=i%20?'#3a3e42':'#34383c';x.fillRect(0,i,w,9);x.fillStyle='#24272a';x.fillRect(0,i+9,w,1)}});
+const tTile=TX(128,128,(x,w,h)=>{for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8){x.fillStyle=`hsl(${rnd(188,196)},${rnd(65,80)}%,${rnd(42,55)}%)`;x.fillRect(i,j,7,7)}});
+const tPave=TX(256,256,(x,w,h)=>{x.fillStyle='#8c8780';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=32)for(let j=0;j<h;j+=32){x.fillStyle=`hsl(30,${rnd(4,9)}%,${rnd(52,62)}%)`;x.fillRect(i+1,j+1,30,30)}});
+const tGravel=TX(128,128,noise('#b9b4ab',['#d3cec4','#9d988f','#c7c1b6'],3000,2));
+const tPlaid=TX(128,128,(x,w,h)=>{x.fillStyle='#e9dcc6';x.fillRect(0,0,w,h);x.globalAlpha=.75;x.fillStyle='#c8662f';for(let i=0;i<w;i+=32){x.fillRect(i,0,10,h);x.fillRect(0,i,w,10)}x.fillStyle='#7a3b1f';for(let i=0;i<w;i+=32){x.fillRect(i+4,0,2,h);x.fillRect(0,i+4,w,2)}x.globalAlpha=1});
+const tFloral=TX(128,128,(x,w,h)=>{x.fillStyle='#eef1f5';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=['#3d6fb0','#7aa0d0','#24497f'][i%3];x.beginPath();x.arc(rnd(0,w),rnd(0,h),rnd(3,8),0,7);x.fill()}});
+const TM=(t,rx,ry,o={})=>{const k=t.clone();k.needsUpdate=true;k.repeat.set(rx,ry);return new T3.MeshStandardMaterial({map:k,roughness:o.r??.9,metalness:o.m??0,emissive:o.e??0,emissiveIntensity:o.ei??0})};
+const C={grass:TM(tGrass,30,27),deck:M(0xb98a5a,{r:.7}),wood:M(0x6b4a32),white:M(0xeeebe4,{r:.6}),stone:M(0xd8d2c6),dark:M(0x232527,{r:.5,m:.2}),
+ glass:M(0xbfe3ee,{t:.22,r:.1,m:.2}),water:new T3.MeshStandardMaterial({map:(()=>{const k=tTile.clone();k.needsUpdate=true;k.repeat.set(14,7);return k})(),color:0xb8f0ff,roughness:.1,metalness:.1,emissive:0x1aa6d0,emissiveIntensity:.05}),
+ fire:M(0x331a08,{e:0xff7a1a,ei:1.4}),sofa:M(0xdcd0bb),bed:M(0xf7f4ee),warm:M(0xffffff,{e:0xffd9a0,ei:0}),bulb:M(0xfff4dc,{e:0xffd59a,ei:.15,r:.3}),
+ orange:M(0xb8571a,{r:.6}),cream:M(0xf1ebdf,{t:.82,r:.9}),coping:M(0x2b9fc4,{r:.4}),chrome:M(0xd6dadd,{r:.2,m:.9}),pot:M(0xc8622d,{r:.7}),pillow:M(0xe2622a),
+ leaf:M(0x3f6e3a),leaf2:M(0x557f43),autumn:M(0xd99a2b),autumn2:M(0xc9772a),rug:M(0xf3f0ea,{r:1}),plaid:TM(tPlaid,2,2),floral:TM(tFloral,1,2),cover:M(0x1f5fa8,{r:.5})};
+C.hedge=TM(tHedge,8,1);
+const facM=w=>TM(tSiding,w/2,3,{r:.6});
+// ---------- ground & perimeter
 const g=new T3.Mesh(new T3.PlaneGeometry(90,80),C.grass);g.rotation.x=-Math.PI/2;g.receiveShadow=true;sc.add(g);floors.push(g);
-[[44,.15,0,-16],[44,.15,0,16]].forEach(([w,d,x,z],i)=>{if(i===1){B(30,2.6,.3,-7,0,16,C.hedge,1);B(10,2.6,.3,17,0,16,C.hedge,1)}else B(w,2.6,.3,x,0,z,C.hedge,1)});
-B(.3,2.6,32,-22,0,0,C.hedge,1);B(.3,2.6,32,22,0,0,C.hedge,1);[-18,-12,-2,4].forEach(xx=>B(1.2,2.7,.32,xx,0,-15.9,C.deck,0));
-floors.push(B(8,.05,7,10,0,12.3,C.stone,0,false),B(2,.06,6,10,0,6,C.stone,0,false));
-// deck + pool
-floors.push(B(22,.12,12,-5,0,4,C.deck,0,false));
-const water=B(12,.13,6,-5,0,4,C.water,0,false);solids.push([-11,1,1,7]);
-B(12.6,.16,.3,-5,0,.85,C.white,0,false);B(12.6,.16,.3,-5,0,7.15,C.white,0,false);B(.3,.16,6,-11.15,0,4,C.white,0,false);B(.3,.16,6,1.15,0,4,C.white,0,false);
-[-9,-5,-1].forEach(x=>{const p=new T3.Mesh(new T3.CylinderGeometry(.05,.05,2.4,8),C.white);p.position.set(x,1.2,9);sc.add(p);
- const u=new T3.Mesh(new T3.ConeGeometry(1.5,.5,16,1,true),M(0xffffff,{r:.9}));u.material.side=T3.DoubleSide;u.position.set(x,2.45,9);u.castShadow=true;sc.add(u);
- B(.7,.3,1.9,x-.6,.12,8.9,C.white);B(.7,.3,1.9,x+.6,.12,8.9,C.white)});
-// fire wall + pergola + lounge
-B(10,2.4,.6,-6,0,-15.4,C.dark,1);const fire=B(3,.5,.3,-6,.7,-15.05,C.fire,0,false);
-[[-11,-14.5],[-1,-14.5],[-11,-8.5],[-1,-8.5]].forEach(([x,z])=>B(.2,2.9,.2,x,0,z,C.wood,1));
-B(10.8,.25,6.8,-6,2.9,-11.5,C.dark,0);const cur=M(0xf3ead8,{t:.55});B(.05,2.6,6,-11.1,.2,-11.5,cur,0,false);B(.05,2.6,6,-.9,.2,-11.5,cur,0,false);
-floors.push(B(10,.1,6,-6,0,-11.5,C.deck,0,false));
-B(7,.45,1.1,-6,.1,-13.3,C.sofa,1);B(7,.6,.25,-6,.55,-13.8,C.sofa);B(1.1,.45,3.4,-9.9,.1,-11.2,C.sofa,1);B(1.1,.45,3.4,-2.1,.1,-11.2,C.sofa,1);B(1.6,.4,.8,-6,.1,-11.4,C.wood);
-B(.5,.15,.5,-7.8,.55,-12.6,C.cush);B(.5,.15,.5,-4.2,.55,-12.6,C.cush);
-// house
+const WALL=2.2,FEN=1.1;
+function fence(w,d,x,z){const L=Math.max(w,d);B(w,WALL,d,x,0,z,TM(tHedge,L/3,1),1);B(w,FEN,d,x,WALL,z,TM(tSlat,L/1.5,1,{r:.6}),0)}
+fence(30,.3,-7,16);fence(10,.3,17,16);fence(44,.3,0,-16);fence(.3,32,-22,0);fence(.3,32,22,0);
+// гирлянда по верху забора (instanced)
+const bulbs=[];for(let x=-21.5;x<=21.5;x+=1.1)bulbs.push([x,WALL+FEN+.05,-15.8]);for(let z=-15;z<=15.5;z+=1.1){bulbs.push([-21.8,WALL+FEN+.05,z]);bulbs.push([21.8,WALL+FEN+.05,z])}
+function inst(list,geo,mat){const im=new T3.InstancedMesh(geo,mat,list.length),o=new T3.Object3D();list.forEach((p,i)=>{o.position.set(...p);o.rotation.set(p[3]||0,p[4]||0,0);o.scale.set(p[5]||1,p[6]||1,p[7]||1);o.updateMatrix();im.setMatrixAt(i,o.matrix)});sc.add(im);return im}
+// деревянные панели с висячими растениями
+[[-21.82,10,1],[-21.82,-2,1],[-12,15.82,0],[-2,15.82,0]].forEach(([x,z,side])=>{const pm=TM(tDeck,1,3);const p=side?B(.08,2.1,1.3,x+.06,.05,z,pm,0,false):B(1.3,2.1,.08,x,.05,z-.06,pm,0,false);p.material.map.rotation=Math.PI/2;
+ for(let i=0;i<7;i++){const v=new T3.Mesh(new T3.ConeGeometry(.12,rnd(.6,1.1),5),i%2?C.leaf:C.leaf2);v.rotation.x=Math.PI;v.position.set(side?x+.15:x-.55+i*.18,1.85,side?z-.55+i*.18:z-.15);sc.add(v)}});
+// ---------- pool
+floors.push(B(22,.12,12,-5,0,4,TM(tDeck,5,3,{r:.75}),0,false));
+B(12,.13,6,-5,0,4,C.water,0,false);solids.push([-11,1,1,7]);
+B(12.6,.16,.3,-5,0,.85,C.coping,0,false);B(12.6,.16,.3,-5,0,7.15,C.coping,0,false);B(.3,.16,6,-11.15,0,4,C.coping,0,false);B(.3,.16,6,1.15,0,4,C.coping,0,false);
+const roll=new T3.Mesh(new T3.CylinderGeometry(.32,.32,6,16),C.cover);roll.rotation.x=Math.PI/2;roll.position.set(-11.75,.45,4);roll.castShadow=true;sc.add(roll);
+[[.6,1.4],[-10.6,6.6]].forEach(([x,z])=>[-.25,.25].forEach(o=>{const r=new T3.Mesh(new T3.TorusGeometry(.35,.035,6,16,Math.PI),C.chrome);r.position.set(x,.5,z+o);r.rotation.y=Math.PI/2;sc.add(r)}));
+// лежаки и зонты
+function lounger(x,z,rot=0){const gp=new T3.Group();const add=(w,h,d,px,py,pz,m,rx=0)=>{const k=new T3.Mesh(new T3.BoxGeometry(w,h,d),m);k.position.set(px,py,pz);k.rotation.x=rx;k.castShadow=true;gp.add(k)};
+ add(.8,.25,2,0,.22,0,C.wood);add(.74,.12,1.45,0,.4,.25,C.floral);add(.74,.12,.75,0,.62,-.75,C.floral,-.6);gp.position.set(x,.12,z);gp.rotation.y=rot;sc.add(gp)}
+function umbrella(x,z){const p=new T3.Mesh(new T3.CylinderGeometry(.05,.05,2.5,8),C.wood);p.position.set(x,1.25,z);sc.add(p);
+ const u=new T3.Mesh(new T3.ConeGeometry(1.35,.5,12,1,true),M(0xf1ece2,{r:.9}));u.material.side=T3.DoubleSide;u.position.set(x,2.5,z);u.castShadow=true;sc.add(u)}
+[-8.5,-3].forEach(x=>{umbrella(x,9);lounger(x-.55,8.9,Math.PI);lounger(x+.55,8.9,Math.PI)});solids.push([-10,-2,8,10]);
+// пальмы в кадках
+function palm(x,z,s=1){const pt=new T3.Mesh(new T3.CylinderGeometry(.3*s,.24*s,.5*s,12),C.dark);pt.position.set(x,.37*s,z);sc.add(pt);
+ for(let i=0;i<7;i++){const lf=new T3.Mesh(new T3.ConeGeometry(.12*s,1.1*s,4),i%2?C.leaf:C.leaf2);const a=i/7*Math.PI*2;lf.position.set(x+Math.cos(a)*.3*s,(1+rnd(0,.3))*s,z+Math.sin(a)*.3*s);lf.rotation.set(Math.sin(a)*.9,0,-Math.cos(a)*.9);lf.castShadow=true;sc.add(lf)}}
+palm(-15,.6);palm(-15,9.2);palm(5.4,-1);
+// светящиеся шары на газоне
+const balls=[[-14,11.5],[-9,11.5],[-3,11.5],[2,11.5],[-17,-2],[-14,-4],[-1,-5.5],[5.5,9.5],[1.5,-1.5],[-19,7]];
+inst(balls.map(([x,z])=>[x,.25,z]),new T3.SphereGeometry(.25,16,12),C.bulb);
+// ---------- оранжевая пергола с зелёной стеной (как у бассейна)
+for(let z=-1;z<=9;z+=2.5){B(.18,2.8,.18,2.6,0,z,C.orange,1);B(.18,2.8,.18,4.6,0,z,C.orange,1)}
+B(.2,.22,10.4,2.6,2.8,4,C.orange);B(.2,.22,10.4,4.6,2.8,4,C.orange);
+inst(Array.from({length:17},(_,i)=>[3.6,3.05,-1+i*.625]),new T3.BoxGeometry(2.6,.12,.1),C.orange);
+B(.14,2.5,10,4.75,0,4,TM(tHedge,4,1),1);
+// ---------- чан на гравии
+const grv=new T3.Mesh(new T3.CylinderGeometry(2.3,2.3,.06,28),TM(tGravel,3,3));grv.position.set(-11.5,.03,-6.5);grv.receiveShadow=true;sc.add(grv);floors.push(grv);
+const chan=new T3.Mesh(new T3.SphereGeometry(1.2,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),M(0x161616,{r:.45,m:.5}));chan.material.side=T3.DoubleSide;chan.position.set(-11.5,1.45,-6.5);chan.castShadow=true;sc.add(chan);
+const rim=new T3.Mesh(new T3.TorusGeometry(1.2,.06,8,32),C.dark);rim.rotation.x=Math.PI/2;rim.position.set(-11.5,1.45,-6.5);sc.add(rim);
+[[-.8,-.7],[.8,-.7],[0,.95]].forEach(([a,b])=>B(.09,.75,.09,-11.5+a,0,-6.5+b,C.dark,0));
+const ch2=new T3.Mesh(new T3.CylinderGeometry(.11,.11,2.6,8),C.dark);ch2.position.set(-12.85,1.9,-6.5);sc.add(ch2);
+const cw=new T3.Mesh(new T3.CylinderGeometry(1.1,1.1,.05,24),C.water);cw.position.set(-11.5,1.3,-6.5);sc.add(cw);
+const lad=new T3.Group();[-.25,.25].forEach(o=>{const r=new T3.Mesh(new T3.BoxGeometry(.06,1.9,.06),C.orange);r.position.set(0,.95,o);lad.add(r)});for(let i=0;i<5;i++){const r=new T3.Mesh(new T3.BoxGeometry(.05,.05,.5),C.orange);r.position.set(0,.25+i*.38,0);lad.add(r)}
+lad.position.set(-9.55,0,-6.5);lad.rotation.z=.36;sc.add(lad);solids.push([-12.8,-9.8,-7.8,-5.2]);
+// ---------- беседка-лаунж: тёмная крыша, кремовые шторы, пледы
+const LX=-5.5,LZ=-10.4;
+[[-10,-13],[-1,-13],[-10,-7.8],[-1,-7.8]].forEach(([x,z])=>B(.16,2.8,.16,x,0,z,C.dark,1));
+B(9.8,.22,5.8,LX,2.8,LZ,C.dark);
+floors.push(B(9,.1,5.2,LX,0,LZ,TM(tDeck,3,2,{r:.75}),0,false));
+B(.04,2.6,5,-10.05,.15,LZ,C.cream,0,false);B(.04,2.6,5,-.95,.15,LZ,C.cream,0,false);B(8.8,2.6,.04,LX,.15,-13.05,C.cream,0,false);
+B(1.4,2.6,.04,-9.2,.15,-7.75,C.cream,0,false);B(1.4,2.6,.04,-1.8,.15,-7.75,C.cream,0,false);
+B(5,.03,3,LX,.11,LZ+.4,C.rug,0,false);
+B(7,.42,1,LX,.1,-12.3,C.sofa,1);B(7,.55,.25,LX,.5,-12.75,C.sofa);B(1,.42,3,-9.1,.1,-10.2,C.sofa,1);B(1,.42,3,-1.9,.1,-10.2,C.sofa,1);
+B(2.6,.05,.95,-7.6,.53,-12.3,C.plaid);B(2.2,.05,.95,-3.6,.53,-12.3,C.plaid);B(.95,.05,1.8,-9.1,.53,-10.6,C.plaid);
+inst([[-8.6,.72,-12.5],[-6.8,.72,-12.5],[-4.2,.72,-12.5],[-2.4,.72,-12.5],[-1.9,.72,-9.2],[-9.1,.72,-9.3]].map(p=>[...p,0,0,1,1,1]),new T3.BoxGeometry(.45,.38,.14),C.pillow);
+[[-6.4,-10.3],[-4.6,-10.1]].forEach(([x,z])=>{const t=new T3.Mesh(new T3.CylinderGeometry(.45,.45,.04,20),C.wood);t.position.set(x,.55,z);sc.add(t);const l=new T3.Mesh(new T3.CylinderGeometry(.03,.03,.45,6),C.dark);l.position.set(x,.33,z);sc.add(l)});
+palm(-9.4,-12.5,.9);palm(-1.6,-12.5,.9);
+const lb=[];for(let x=-9.8;x<=-1.2;x+=.55){lb.push([x,2.72,-12.9]);lb.push([x,2.72,-7.9])}inst(lb,new T3.SphereGeometry(.05,6,4),C.bulb);
+// ---------- мангальная зона: кирпичная стена, поленницы, горшки
+B(10,2.4,.5,-6,0,-15.5,TM(tBrick,5,2),1);B(11.5,.22,2.4,-6,2.55,-14.5,C.dark);
+[[-11.3,-14.9],[-.7,-14.9]].forEach(([x,z])=>{B(1.2,2.3,1,x,0,z,M(0x8a5a35,{r:1}),1);for(let i=0;i<7;i++){const lg=new T3.Mesh(new T3.CylinderGeometry(.11,.11,1.02,6),M(i%2?0x9c6a3e:0x7a4c2a));lg.rotation.x=Math.PI/2;lg.position.set(x-.4+(i%3)*.4,.4+Math.floor(i/3)*.6,z+.01);sc.add(lg)}});
+B(6,.85,.75,-6,0,-14.75,C.dark,1);const fire=B(1.8,.06,.5,-6,.86,-14.75,C.fire,0,false);B(1.9,.35,.6,-6,.92,-14.75,M(0x111111,{r:.4,m:.6}),0);
+[-8.2,-7.6,-4.6,-4.0,-3.4].forEach((x,i)=>{const p=new T3.Mesh(new T3.SphereGeometry(.2+(i%2)*.05,12,10),C.pot);p.scale.y=1.3;p.position.set(x,.32,-14.45);sc.add(p)});
+// ---------- восьмиугольная костровая с лавками
+const OX=-15.5,OZ=10;for(let i=0;i<8;i++){const a=i/8*Math.PI*2,gq=new T3.Group();
+ const seat=new T3.Mesh(new T3.BoxGeometry(1.5,.12,.5),C.deck),back=new T3.Mesh(new T3.BoxGeometry(1.6,.7,.12),C.deck);seat.position.set(0,.45,0);back.position.set(0,.6,.3);[seat,back].forEach(k=>{k.castShadow=true;gq.add(k)});
+ gq.position.set(OX+Math.sin(a)*1.7,0,OZ+Math.cos(a)*1.7);gq.rotation.y=a;sc.add(gq)}
+const ot=new T3.Mesh(new T3.CylinderGeometry(.4,.4,.05,16),C.dark);ot.position.set(OX,.95,OZ);sc.add(ot);B(.08,.9,.08,OX,0,OZ,C.dark);solids.push([OX-2.1,OX+2.1,OZ-2.1,OZ+2.1]);
+// ---------- дом: белый низ, тёмная обшивка, двор с плиткой
 floors.push(B(14,.15,14,13,0,-7,C.stone,0,false));
-const H=3.2;C.white=M(0xe9e5de,{r:.6});const fac=M(0x3c3f42,{r:.5});B(14,H,.2,13,0,-14,C.white,1);B(.2,H,14,20,0,-7,fac,1);
+floors.push(B(12,.06,9,13,0,5,TM(tPave,6,4.5,{r:.8}),0,false));floors.push(B(2,.06,4,10,0,11.5,TM(tPave,1,2),0,false));
+const H=3.2;B(14,H,.2,13,0,-14,C.white,1);B(.2,H,14,20,0,-7,facM(14),1);
 B(.08,H,5,6,0,-11.5,C.glass,1,false);B(.08,H,5,6,0,-2.5,C.glass,1,false);
-B(6,H,.08,9,0,0,C.glass,1,false);B(8,H,.2,16,0,0,fac,1);
+B(6,H,.08,9,0,0,C.glass,1,false);B(8,H,.2,16,0,0,C.white,1);B(8,.7,.22,16,H-.7,0,facM(8),0);
 B(.2,H,6,14,0,-11,C.white,1);B(4,H,.2,18,0,-8,C.white,1);B(3,H,.2,12.5,0,-10,C.white,1);B(.2,H,4,9,0,-12,C.white,1);
-const roof=B(14.8,.3,14.8,13,H,-7,C.dark);const up2=[B(8,2.8,8,16,H+.3,-10,fac,0),B(.06,2.4,6,11.97,H+.5,-10,C.glass,0,false),B(8.6,.25,8.6,16,H+3.1,-10,C.dark,0)];
+const roof=B(14.8,.6,14.8,13,H,-7,facM(14.8));
+const up2=[B(8,2.8,8,16,H+.6,-10,facM(8),0),B(.06,2.4,5,11.97,H+.8,-10,C.glass,0,false),B(4,2.2,.06,15,H+.9,-5.97,C.glass,0,false),B(8.6,.3,8.6,16,H+3.4,-10,C.dark,0)];
+B(9,.2,2.6,9.5,H-.2,1.3,C.dark,0);[[5.2,2.5],[13.8,2.5]].forEach(([x,z])=>B(.14,H-.2,.14,x,0,z,C.dark,1));
+B(.04,2.6,2.3,5.2,.2,1.3,C.cream,0,false);
 B(2,.5,2.2,17,.15,-12.6,C.bed);B(2,1.1,.12,17,.15,-13.8,C.wood);B(1.8,.5,2,11.5,.15,-12.6,C.bed);B(1.8,1,.12,11.5,.15,-13.85,C.wood);
 B(1.6,.5,2,7.6,.15,-12.7,C.bed);B(1.6,1,.12,7.6,.15,-13.85,C.wood);B(2,H,.2,7,0,-10,C.white,1);
 B(4,.45,1,17,.15,-6.2,C.sofa);B(4,.55,.25,17,.6,-6.65,C.sofa);B(1.4,.4,.7,17,.15,-4.6,C.wood);
@@ -898,25 +971,26 @@ B(2.6,.95,1,9.5,.15,-3,C.stone);B(2,.75,1,11.5,.15,-6,C.wood);B(.2,2.2,6,19.8,.1
 // TV with GTA VI
 const cv=document.createElement('canvas');cv.width=512;cv.height=288;const x=cv.getContext('2d'),gr=x.createLinearGradient(0,0,0,288);gr.addColorStop(0,'#ff8a3d');gr.addColorStop(1,'#d93a6a');x.fillStyle=gr;x.fillRect(0,0,512,288);
 x.fillStyle='#fff';x.font='bold 120px Montserrat,sans-serif';x.textAlign='center';x.fillText('GTA VI',256,190);
-const tvm=new T3.MeshBasicMaterial({map:new T3.CanvasTexture(cv)});const tv=new T3.Mesh(new T3.PlaneGeometry(2.4,1.35),tvm);tv.position.set(17,1.6,-.12);tv.rotation.y=Math.PI;sc.add(tv);
+const tv=new T3.Mesh(new T3.PlaneGeometry(2.4,1.35),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(cv)}));tv.position.set(17,1.6,-.12);tv.rotation.y=Math.PI;sc.add(tv);
 B(2.6,1.5,.06,17,.85,-.06,C.dark,0,false);
 [[9,-4],[13,-6],[17,-5],[17,-11],[11.5,-12]].forEach(([a,b])=>B(1.6,.06,.12,a,H-.08,b,C.warm,0,false));
-// banya
-const bw=M(0x8a5a3a);B(6,2.6,.2,-17,0,-15,bw,1);B(.2,2.6,6,-20,0,-12,bw,1);B(.2,2.6,6,-14,0,-12,bw,1);B(2,2.6,.2,-19,0,-9,bw,1);B(3,2.6,.2,-15.5,0,-9,bw,1);
+// ---------- баня
+const bw=TM(tDeck,2,2,{r:.8});B(6,2.6,.2,-17,0,-15,bw,1);B(.2,2.6,6,-20,0,-12,bw,1);B(.2,2.6,6,-14,0,-12,bw,1);B(2,2.6,.2,-19,0,-9,bw,1);B(3,2.6,.2,-15.5,0,-9,bw,1);
 floors.push(B(6,.1,6,-17,0,-12,C.wood,0,false));
 [-1,1].forEach(s=>{const r=B(6.8,.15,3.7,-17,0,-12+s*1.55,C.dark);r.position.y=3.25;r.rotation.x=s*.52});
 B(5,.5,1.3,-17,.1,-14.2,C.deck);B(.8,1,.8,-15,.1,-10.2,C.dark);const stove=B(.6,.05,.6,-15,1.1,-10.2,C.fire,0,false);
 const ch=new T3.Mesh(new T3.CylinderGeometry(.15,.15,1.6,8),C.dark);ch.position.set(-15,3.6,-10.2);sc.add(ch);
-// outdoor cinema, chan, parking
+// ---------- уличный кинотеатр, парковка
 const cv2=document.createElement('canvas');cv2.width=512;cv2.height=256;const x2=cv2.getContext('2d');x2.fillStyle='#10141c';x2.fillRect(0,0,512,256);x2.fillStyle='#efe8dc';x2.font='600 64px Montserrat,sans-serif';x2.textAlign='center';x2.fillText('MI CASA',256,120);x2.font='32px Montserrat,sans-serif';x2.fillText('уличный кинотеатр',256,180);
-const scr=new T3.Mesh(new T3.PlaneGeometry(5,2.5),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(cv2)}));scr.position.set(-21.7,2.3,4);scr.rotation.y=Math.PI/2;sc.add(scr);
-B(.1,.1,5.2,-21.75,3.6,4,C.dark,0);B(.1,.1,5.2,-21.75,1,4,C.dark,0);
-const chan=new T3.Mesh(new T3.SphereGeometry(1.2,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),C.dark);chan.position.set(-11.5,1.4,-6.5);[[-.8,-.8],[.8,-.8],[0,.9]].forEach(([a,b])=>B(.1,.3,.1,-11.5+a,0,-6.5+b,C.dark,0));const ch2=new T3.Mesh(new T3.CylinderGeometry(.12,.12,2.4,8),C.dark);ch2.position.set(-12.9,1.8,-6.5);sc.add(ch2);chan.castShadow=true;sc.add(chan);
-const cw=new T3.Mesh(new T3.CylinderGeometry(.98,.98,.05,24),C.water);cw.position.set(-11.5,1.38,-6.5);sc.add(cw);solids.push([-12.8,-10.2,-7.8,-5.2]);
+const scr=new T3.Mesh(new T3.PlaneGeometry(5,2.5),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(cv2)}));scr.position.set(-21.6,2.3,4);scr.rotation.y=Math.PI/2;sc.add(scr);
+B(.1,.1,5.2,-21.65,3.6,4,C.dark,0);B(.1,.1,5.2,-21.65,1,4,C.dark,0);
+floors.push(B(8,.05,7,10,0,12.6,C.stone,0,false));
 [[0x1c1a18,8],[0xefe8dc,10.6],[0x6b7480,13.2]].forEach(([c,xx])=>{B(1.9,.8,4.2,xx,.1,12.6,M(c,{r:.4,m:.3}),1);B(1.6,.6,2.2,xx,.9,12.8,C.glass,0)});
-// trees
-[[-20,13],[-14,14],[20,10],[19,14],[-20,-4],[3,-14],[-18,11]].forEach(([a,b],i)=>{const t=new T3.Mesh(new T3.CylinderGeometry(.15,.22,2,8),C.wood);t.position.set(a,1,b);t.castShadow=true;sc.add(t);
- const c=new T3.Mesh(i%2?new T3.SphereGeometry(1.4,12,10):new T3.ConeGeometry(1.3,3.4,10),i%2?C.leaf:C.leaf2);c.position.set(a,i%2?3:3.4,b);c.castShadow=true;sc.add(c);solids.push([a-.3,a+.3,b-.3,b+.3])});
+// ---------- деревья: большое осеннее во дворе и по периметру
+function tree(a,b,s,autumn){const t=new T3.Mesh(new T3.CylinderGeometry(.18*s,.3*s,2.4*s,8),C.wood);t.position.set(a,1.2*s,b);t.castShadow=true;sc.add(t);
+ for(let i=0;i<5;i++){const c=new T3.Mesh(new T3.SphereGeometry(rnd(1,1.4)*s,10,8),autumn?(i%2?C.autumn:C.autumn2):(i%2?C.leaf:C.leaf2));c.position.set(a+rnd(-1,1)*s,(2.6+rnd(0,1.1))*s,b+rnd(-1,1)*s);c.castShadow=true;sc.add(c)}
+ solids.push([a-.4,a+.4,b-.4,b+.4])}
+tree(15.5,5.5,1.5,1);tree(-20,13.5,1,1);tree(20,12,1,0);tree(19.5,14.5,.9,1);tree(-20,-4,.9,0);tree(3,-14,1,1);
 // lights
 const hemi=new T3.HemisphereLight(0xdfefff,0x5f7f45,.75);sc.add(hemi);
 const sun=new T3.DirectionalLight(0xfff1dc,1.1);sun.position.set(18,30,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -926,11 +1000,11 @@ const DAY={sky:0xbfe1f0,fog:0xbfe1f0},NIGHT={sky:0x0e1626,fog:0x0e1626};sc.fog=n
 let night=false;
 function setNight(n){night=n;const s=n?NIGHT:DAY;sc.background=new T3.Color(s.sky);sc.fog.color.set(s.fog);
  hemi.intensity=n?.18:.75;sun.intensity=n?.12:1.1;sun.color.set(n?0x9fb4ff:0xfff1dc);pts.forEach((l,i)=>l.intensity=n?(i?1.1:1.6):0);
- C.water.emissiveIntensity=n?.75:.05;C.warm.emissiveIntensity=n?1.2:0;C.fire.emissiveIntensity=n?2.2:1.2;
+ C.water.emissiveIntensity=n?.75:.05;C.warm.emissiveIntensity=n?1.2:0;C.bulb.emissiveIntensity=n?1.9:.15;C.fire.emissiveIntensity=n?2.2:1.2;
  ui('w3n').textContent=n?'День':'Ночь';ui('w3n').setAttribute('aria-pressed',n)}
 setNight(false);
 // spots
-const SP=[['Вход',10,14,10,0],['Кинотеатр',-15,4,-21.7,4],['Чан',-9,-4.5,-11.5,-6.5],['Бассейн',3,9.6,-5,4],['Терраса и мангал',-6,-7.2,-6,-15],['Баня',-17,-10.4,-17,-14.5],['Гостиная',13.5,-7,17,-1],['Кухня',7.5,-6.8,10,-2.5],['Спальня',16,-9.2,17,-13.5],['Умный дом',4,-7,13,-7]];
+const SP=[['Вход',10,14,10,0],['Кинотеатр',-15,4,-21.7,4],['Чан',-9,-4.5,-11.5,-6.5],['Бассейн',3.4,11.6,-5,4],['Терраса и мангал',-6,-7.2,-6,-15],['Баня',-17,-10.4,-17,-14.5],['Гостиная',13.5,-7,17,-1],['Кухня',7.5,-6.8,10,-2.5],['Спальня',16,-9.2,17,-13.5],['Умный дом',4,-7,13,-7]];
 const yawTo=(x,z,lx,lz)=>Math.atan2(-(lx-x),-(lz-z));
 // state
 let mode='orbit',th=.7,ph=.95,rad=44,tgt=new T3.Vector3(0,0,-1),P=new T3.Vector3(10,1.6,14),yaw=0,pit=-.05,anim=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -967,7 +1041,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/10
  else{if(keys.l)yaw+=dt*1.6;if(keys.r)yaw-=dt*1.6;const sp=(keys.f?1:0)-(keys.b?1:0);if(sp&&!anim){const nx=P.x-Math.sin(yaw)*sp*dt*3,nz=P.z-Math.cos(yaw)*sp*dt*3;if(!blocked(nx,P.z))P.x=nx;if(!blocked(P.x,nz))P.z=nz}
   cam.position.copy(P);cam.lookAt(P.x-Math.sin(yaw)*Math.cos(pit),P.y+Math.sin(pit),P.z-Math.cos(yaw)*Math.cos(pit))}
  fire.material.emissiveIntensity=(night?2.2:1.2)+Math.sin(t/120)*.25;
- const W=box.clientWidth,Hh=box.clientHeight;labs.querySelectorAll('.w3l').forEach((b,i)=>{const s=SP[i+1];v.set(s[3],2.6,s[4]).project(cam);const on=mode==='orbit'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;b.hidden=!on;if(on)b.style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*Hh}px) translate(-50%,-100%)`});
+ const W=box.clientWidth,Hh=box.clientHeight;const placed=[];labs.querySelectorAll('.w3l').forEach((b,i)=>{const s=SP[i+1];v.set(s[3],2.6,s[4]).project(cam);let on=mode==='orbit'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;const px=(v.x+1)/2*W,py=(1-v.y)/2*Hh;if(on&&placed.some(([qx,qy])=>Math.abs(qx-px)<110&&Math.abs(qy-py)<34))on=false;b.hidden=!on;if(on){placed.push([px,py]);b.style.transform=`translate(${px}px,${py}px) translate(-50%,-100%)`}});
  rd.render(sc,cam)}
 setMode('orbit');requestAnimationFrame(frame);msg.textContent='Облёт: тяните, чтобы вращать. Нажмите на место, чтобы войти';
 }catch(err){msg.textContent='3D недоступно на этом устройстве'}
