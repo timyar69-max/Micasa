@@ -297,7 +297,7 @@ nav .links a{color:#efe8dc}
     <form class="finder glass" id="finder">
       <label>Заезд<input type="date" id="fIn"></label>
       <label>Выезд<input type="date" id="fOut"></label>
-      <label>Гостей на ночь<select id="fG"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></label>
+      <label>Гостей<select id="fG"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
       <button class="pri" type="submit">Проверить даты</button>
     </form>
     <p class="fmsg" id="fMsg"></p>
@@ -378,28 +378,18 @@ nav .links a{color:#efe8dc}
       <p class="mut sm" style="margin:10px 0 0">Цена дня — в тыс. ₸. Зачёркнутые дни заняты.</p>
     </div>
     <div class="panel">
-      <div class="steps"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
-      <div id="step1">
+      <form id="step1">
         <h3 style="margin-bottom:12px">Ваш выбор</h3>
         <div class="sum" id="sum"></div>
-        <div class="f2" style="margin-top:12px"><label>Гостей с ночёвкой<select id="gCnt"></select></label><label>Гостей днём<select id="gDay"></select></label></div>
-        <label style="margin-top:12px" id="promoL">Промокод<input id="promo"></label>
-        <button class="pri" id="go2" style="width:100%;margin-top:14px">Продолжить</button>
-      </div>
-      <form id="step2" hidden>
-        <h3 style="margin-bottom:12px">Контакты</h3>
-        <div class="f2">
+        <div class="f2" style="margin-top:14px">
+          <label>Гостей (до 12)<select id="gCnt"></select></label>
           <label>Имя<input id="gName" required autocomplete="name"></label>
-          <label>Телефон / WhatsApp<input id="gPhone" required type="tel" autocomplete="tel"></label>
-          <label>Email<input id="gMail" type="email" autocomplete="email"></label>
-          <label>Доп. услуги<select id="gExtra"><option value="">Не нужно</option><option>Чан</option><option>Вызов повара</option><option>Чан и повар</option></select></label>
-          <label>Повод<select id="gEta"><option>Отдых с семьёй</option><option>День рождения</option><option>Встреча с друзьями</option><option>Корпоратив</option><option>Другое</option></select></label>
-          <label>Оплата<select id="gPay"><option>Kaspi рассрочка</option><option>Kaspi RED</option><option>Другой способ — обсудим</option></select></label>
         </div>
-        <label style="margin-top:12px">Пожелания<textarea id="gNote" rows="2"></textarea></label>
+        <label style="margin-top:12px">Телефон / WhatsApp<input id="gPhone" required type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+        <label style="margin-top:12px" id="promoL">Промокод<input id="promo"></label>
         <input id="gHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <p class="mut sm" style="margin-top:10px">Нажимая «Забронировать», вы соглашаетесь на обработку имени и телефона для связи по брони.</p>
-        <div class="row" style="margin-top:14px"><button type="button" class="sec" id="back1">Назад</button><button class="pri" type="submit" style="flex:1">Забронировать</button></div>
+        <button class="pri" id="go2" type="submit" style="width:100%;margin-top:14px">Забронировать</button>
+        <p class="mut sm" style="margin-top:10px">Без предоплаты на сайте — владелец свяжется в WhatsApp и подтвердит бронь. Нажимая кнопку, вы соглашаетесь на обработку имени и телефона.</p>
       </form>
       <div id="step3" hidden class="done">
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#3f7d52"/><path d="m19 33 9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
@@ -543,14 +533,14 @@ const fd=s=>{const d=parse(s);return d.getDate()+' '+MS[d.getMonth()]};
 const ST={new:['Новая','st-new'],ok:['Подтверждена','st-ok'],in:['Проживает','st-in'],out:['Выехал','st-out'],x:['Отменена','st-x']};
 const SC={new:'#c98a1a',ok:'#3f7d52',in:'#1f86a3',out:'#8a7a6e'};
 const today=new Date();today.setHours(0,0,0,0);const T=ymd(today);
-const KEY='micasa-demo-v4';
+const KEY='micasa-demo-v5';
 
 function seed(){
   const R={name:'Mi Casa',bedrooms:3,beds:8,guests:12,dayGuests:20,price:100000};
   const names=[['Ержан Абдрахманов','+7 701 555 12 34'],['Айгерим Садыкова','+7 707 555 77 01'],['Нурлан Касымов','+7 702 555 20 30'],['Мадина Ахметова','+7 747 555 11 22'],['Бауыржан Тулегенов','+7 705 555 45 67'],['Алия Жумабаева','+7 778 555 88 90'],['Даурен Сейткали','+7 700 555 41 41'],['Асель Нургалиева','+7 776 555 30 03']];
   const src=['Instagram','Сайт','Booking','Instagram','Звонок','Повторный'];
   const b=[];let k=0,d=add(today,-120);
-  while(d<add(today,45)){const n=2+((k*7)%5),out=add(d,n),g=names[(k*3)%names.length],s=ymd(d),e=ymd(out);
+  while(add(d,7)<today){const n=2+((k*7)%5),out=add(d,n),g=names[(k*3)%names.length],s=ymd(d),e=ymd(out);
     let st=out<=today?'out':(d<=today?'in':(k%3?'ok':'new'));
     b.push({id:'b'+k,code:'MC'+(1040+k),name:g[0],phone:g[1],in:s,out:e,sum:(()=>{let t=0;for(let x=new Date(d);x<out;x=add(x,1)){const w=x.getDay();t+=(w===5||w===6||w===0)?130000:100000}return t})(),paid:st==='out'||st==='in'||k%2===0,st,src:src[k%6],note:'',guests:2+(k%4)});
     k++;d=add(out,(k*5)%4);}
@@ -671,7 +661,7 @@ function cal(){
 }
 function summary(){
   if(!(sel.a&&sel.b)){$('sum').innerHTML=`<p class="mut">${sel.a?'Теперь выберите дату выезда.':'Выберите дату заезда на календаре.'} Минимум ${S.rules.min} сут.</p>`;$('go2').disabled=true;return}
-  const q=quote(sel.a,sel.b,$('promo').value,+$('gDay').value);
+  const q=quote(sel.a,sel.b,$('promo').value,+$('gCnt').value);
   $('sum').innerHTML=`<div><span>Mi Casa, весь дом</span><span>${fd(sel.a)} — ${fd(sel.b)}</span></div>
   <div><span>${q.n} сут. × ~${money(q.base/q.n)}</span><span>${money(q.base)}</span></div>
   ${q.long?`<div style="color:var(--ok)"><span>Скидка от 7 суток</span><span>−${money(q.long)}</span></div>`:''}
@@ -679,7 +669,7 @@ function summary(){
   ${q.cl?`<div><span>Уборка: днём больше 12 гостей</span><span>+${money(q.cl)}</span></div>`:''}
   <div class="tot"><span>Итого</span><span>${money(q.tot)}</span></div>`;$('go2').disabled=false;
 }
-function step(n){['step1','step2','step3'].forEach((s,i)=>$(s).hidden=i!==n-1);['s1','s2','s3'].forEach((s,i)=>$(s).className=i<n?'on':'')}
+function step(n){$('step1').hidden=n===3;$('step3').hidden=n!==3}
 function check(){const a=$('fIn').value,b=$('fOut').value,g=+$('fG').value,m=$('fMsg');
   if(!(a&&b&&b>a)){m.textContent='';return}
   if(g>R().guests){m.textContent=`С ночёвкой — до ${R().guests} гостей`;return}
@@ -699,15 +689,14 @@ document.addEventListener('click',e=>{
 });
 $('pm').onclick=()=>{const v=new Date(view.getFullYear(),view.getMonth()-1,1);if(v>=new Date(today.getFullYear(),today.getMonth(),1)){view=v;cal()}};
 $('nm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
-$('promo').oninput=summary;$('gDay').onchange=summary;
-$('gCnt').innerHTML=Array.from({length:12},(_,i)=>`<option${i===5?' selected':''}>${i+1}</option>`).join('');$('gDay').innerHTML=Array.from({length:20},(_,i)=>`<option${i===5?' selected':''}>${i+1}</option>`).join('');
-$('finder').onsubmit=e=>{e.preventDefault();if(check()){sel.a=$('fIn').value;sel.b=$('fOut').value;$('gCnt').value=$('fG').value;$('gDay').value=$('fG').value;view=new Date(parse(sel.a).getFullYear(),parse(sel.a).getMonth(),1);step(1);cal();$('booking').scrollIntoView({behavior:'smooth'})}};
+$('promo').oninput=summary;$('gCnt').onchange=summary;
+$('gCnt').innerHTML=Array.from({length:12},(_,i)=>`<option${i===5?' selected':''}>${i+1}</option>`).join('');
+$('finder').onsubmit=e=>{e.preventDefault();if(check()){sel.a=$('fIn').value;sel.b=$('fOut').value;$('gCnt').value=$('fG').value;view=new Date(parse(sel.a).getFullYear(),parse(sel.a).getMonth(),1);step(1);cal();$('booking').scrollIntoView({behavior:'smooth'})}};
 ['fIn','fOut','fG'].forEach(i=>$(i).onchange=check);
-$('go2').onclick=()=>step(2);$('back1').onclick=()=>step(1);
-$('step2').onsubmit=async e=>{e.preventDefault();
+$('step1').onsubmit=async e=>{e.preventDefault();
   if(!free(sel.a,sel.b)){toast('Даты только что заняли — выберите другие');step(1);cal();return}
-  const q=quote(sel.a,sel.b,$('promo').value,+$('gDay').value);
-  const bk={name:$('gName').value.trim(),phone:$('gPhone').value.trim(),mail:$('gMail').value.trim(),guests:+$('gCnt').value,day:+$('gDay').value,in:sel.a,out:sel.b,promo:$('promo').value,note:[$('gEta').value,'ночью '+$('gCnt').value+', днём '+$('gDay').value,$('gExtra').value&&'Доп.: '+$('gExtra').value,$('gPay').value,$('gNote').value].filter(Boolean).join(' · ')};
+  const q=quote(sel.a,sel.b,$('promo').value,+$('gCnt').value);
+  const bk={name:$('gName').value.trim(),phone:$('gPhone').value.trim(),mail:'',guests:+$('gCnt').value,day:+$('gCnt').value,in:sel.a,out:sel.b,promo:$('promo').value,note:'Гостей: '+$('gCnt').value};
   let code,sum=Math.round(q.tot);
   if(API){const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Отправляем…';
     try{const r=await api({a:'book',b:{...bk,hp:$('gHp').value}});
@@ -720,7 +709,9 @@ $('step2').onsubmit=async e=>{e.preventDefault();
   $('bWa').href='https://wa.me/77754211121?text='+encodeURIComponent(`Здравствуйте! Бронь Mi Casa ${code}: ${fd(sel.a)} — ${fd(sel.b)}, ${money(sum)}. ${bk.name}, ${bk.phone}`);
   step(3);e.target.reset();sel.a=sel.b=null;cal();check();if(!API)renderAdmin()};
 $('again').onclick=()=>step(1);
-new IntersectionObserver(([en])=>$('sticky').classList.toggle('on',!en.isIntersecting&&location.hash!=='#booking')).observe($('top'));
+let topIn=true,bookIn=false;const stk=()=>$('sticky').classList.toggle('on',!topIn&&!bookIn);
+new IntersectionObserver(([en])=>{topIn=en.isIntersecting;stk()}).observe($('top'));
+new IntersectionObserver(([en])=>{bookIn=en.isIntersecting;stk()},{rootMargin:'0px 0px -10% 0px'}).observe($('booking'));
 
 // ---------- admin
 let tab='dash',cm=new Date(today.getFullYear(),today.getMonth(),1),editing=null;
