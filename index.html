@@ -248,6 +248,7 @@ nav .links a{color:#efe8dc}
 .bt{position:relative;overflow:hidden;border-radius:22px;padding:0;background:#151311;border:1px solid #2a2622;color:#fff;text-align:left;min-height:0}
 .bt img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .bt:hover img{transform:scale(1.06)}
+.trip .tr{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#0b0a09}.trip .tr img{position:static;inset:auto;width:100%;height:100%;object-fit:cover}
 .bt span{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,#000c);font-size:14px;color:#ddd5c8;display:grid}
 .bt span b{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.4vw,34px);font-weight:600;color:#fff;line-height:1.05}
 .b-xl{grid-column:span 2;grid-row:span 2}.b-w{grid-column:span 2}.b-t{grid-row:span 2}
@@ -329,15 +330,15 @@ nav .links a{color:#efe8dc}
   <div class="sh"><h2>Всё для отдыха — в одном доме</h2><a href="#photos" class="lnk">Все фото →</a></div>
   <div class="bento">
     <button class="bt b-xl" data-view="g:pool-1"><img src="img/pool-1-s.jpg" alt="" loading="lazy"><span><b>Бассейн</b>подогрев · подсветка · фильтрация</span></button>
-    <button class="bt b-t" data-view="g:banya-1"><img src="img/banya-1-s.jpg" alt="" loading="lazy"><span><b>Баня</b>с банными принадлежностями</span></button>
+    <button class="bt" data-view="g:banya-1"><img src="img/banya-1-s.jpg" alt="" loading="lazy"><span><b>Баня</b>с банными принадлежностями</span></button>
     <button class="bt" data-view="g:chan-1"><img src="img/chan-1-s.jpg" alt="" loading="lazy"><span><b>Чан</b>за доплату</span></button>
-    <div class="bt num"><b>3</b>спальни<br>8 спальных мест</div>
+    <button class="bt b-w trip" data-view="g:bed-1"><div class="tr"><img src="img/bed-1-s.jpg" alt="Спальня" loading="lazy"><img src="img/bed-4-s.jpg" alt="Спальня" loading="lazy"><img src="img/bed-6-s.jpg" alt="Спальня" loading="lazy"></div><span><b>3 спальни</b>8 спальных мест · смотреть фото</span></button>
     <button class="bt b-w" data-view="g:game-1"><img src="img/game-1-s.jpg" alt="" loading="lazy"><span><b>Game zone</b>PlayStation 5 · караоке</span></button>
     <button class="bt" data-view="g:lounge-1"><img src="img/lounge-1-s.jpg" alt="" loading="lazy"><span><b>Беседка-лаунж</b></span></button>
     <button class="bt" data-view="g:bbq-1"><img src="img/bbq-1-s.jpg" alt="" loading="lazy"><span><b>Барбекю</b>и костровая зона</span></button>
     <div class="bt num gold"><b>20</b>гостей днём<br>до 12 с ночёвкой</div>
     <button class="bt b-w" data-view="g:dining-1"><img src="img/dining-1-s.jpg" alt="" loading="lazy"><span><b>Столовая</b>стол на большую компанию</span></button>
-    <button class="bt" data-view="g:bed-1"><img src="img/bed-1-s.jpg" alt="" loading="lazy"><span><b>Спальни</b>в стиле лофт</span></button>
+    <button class="bt" data-view="g:bath-1"><img src="img/bath-1-s.jpg" alt="" loading="lazy"><span><b>Санузлы</b>всё для гостей</span></button>
   </div>
   <ul class="tags">
     <li>Умный дом</li><li>Уличный кинотеатр</li><li>Тёплый пол</li><li>Полностью оборудованная кухня</li><li>Ежедневная уборка</li><li>Паркинг на 3 авто</li><li>Повар по вызову</li>
@@ -1046,7 +1047,7 @@ if(!reduce&&window.gsap&&window.ScrollTrigger){try{
   gsap.fromTo(hero,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hx-in',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
   gsap.from('.hx-t',{yPercent:30,duration:1.4,ease:'expo.out',delay:.2});
-  document.querySelectorAll('.bt img').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+  document.querySelectorAll('.bt > img').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
   gsap.fromTo('.nyimg img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'#newyear',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.utils.toArray('.lux h2').forEach(h=>gsap.fromTo(h,{x:-24},{x:0,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'top 55%',scrub:true}}));
 }catch(e){}}
