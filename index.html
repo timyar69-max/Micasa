@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MiCasa Residence</title>
+<meta name="description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки, Kaspi рассрочка.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Casa">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://micasa-residence.netlify.app/">
+<meta property="og:title" content="Mi Casa — коттедж с бассейном и баней в Шымкенте">
+<meta property="og:description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки, Kaspi рассрочка.">
+<meta property="og:image" content="https://micasa-residence.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://micasa-residence.netlify.app/">
 <meta name="claude:search" content="Сайт аренды коттеджа Mi Casa в тёмной премиальной стилистике: 3D-интро логотипа, бенто-сетка удобств, 3D-прогулкой по участку и дому, видео-обзорами в формате Reels, фотогалереей и мини-CRM для владельца. Гость смотрит ролики и фото, выбирает даты на календаре с ценами и бронирует резиденцию целиком; владелец видит шахматку, заявки, гостей, выручку, меняет цены и сам загружает новые ролики и фото. Чёрно-кремовая палитра, интерактивная 3D-модель с режимом день/ночь.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Marcellus&display=swap" rel="stylesheet">
@@ -108,6 +121,11 @@ footer{background:#0e0d0c;color:#d9d0c2;border-top:1px solid #2e2a26}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
 .sticky .pri{background:#efe8dc;color:#0e0d0c}.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;background:#0e0d0c;border:1px solid #2e2a26;color:#fff;border-radius:999px;padding:6px 6px 6px 20px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 30px -10px #000a}
 @media(max-width:760px){.sticky.on{display:flex}}
+.waf{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;border-radius:999px;padding:13px 18px 13px 15px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px -8px #25d36688,0 4px 14px #0006;transition:transform .2s,bottom .25s}
+.waf:hover{transform:translateY(-2px)}.waf[hidden]{display:none}
+@media(max-width:760px){.waf{padding:14px;right:14px;bottom:16px}.waf span{display:none}body.stk .waf{bottom:84px}}
+.route{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center}.route p{margin:0 0 6px}
+@media(max-width:760px){.route{grid-template-columns:1fr}}
 
 /* viewer */
 .vw{position:fixed;inset:0;background:#000e;z-index:70;display:none;place-items:center;padding:16px}
@@ -403,6 +421,14 @@ nav .links a{color:#efe8dc}
   </div>
 </div></section>
 
+<section class="band" id="route"><div class="wrap">
+  <div class="sh"><h2>Как доехать</h2></div>
+  <div class="panel route">
+    <div><p style="font-size:18px">Шымкент, отдельный дом со своим двором.</p><p class="mut">Точную геолокацию и как подъехать отправим в WhatsApp сразу после брони. Парковка во дворе — до 3 машин.</p></div>
+    <div class="row" style="flex-wrap:wrap;gap:10px"><a href="https://2gis.kz/shymkent/firm/70000001081871449" target="_blank" rel="noopener"><button class="sec" type="button">Открыть в 2ГИС</button></a><a href="https://wa.me/77754211121?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B3%D0%B5%D0%BE%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D1%8E%20Mi%20Casa" target="_blank" rel="noopener"><button class="pri" type="button">Геолокация в WhatsApp</button></a></div>
+  </div>
+</div></section>
+
 <section class="band" id="rules"><div class="wrap">
   <div class="sh"><h2>Правила</h2></div>
   <div class="rules">
@@ -421,6 +447,7 @@ nav .links a{color:#efe8dc}
   <div class="sm"><a href="tel:+77754211121">+7 775 421 11 21</a> · <a href="https://wa.me/77754211121">WhatsApp</a><br><a href="https://www.instagram.com/micasa_residence">Instagram</a> · <a href="https://2gis.kz/shymkent/firm/70000001081871449">2ГИС</a></div>
   <div class="sm mut">Оплата: Kaspi рассрочка, Kaspi RED</div>
 </div></footer>
+<a class="waf" id="waF" href="https://wa.me/77754211121?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20Mi%20Casa.%20%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%20%D0%BD%D0%B0%20%D0%B4%D0%B0%D1%82%D1%8B%3A%20" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
 <div class="sticky" id="sticky"><span class="sm"><b id="stP"></b> / сутки</span><a href="#booking"><button class="pri">Забронировать</button></a></div>
 </div>
 
@@ -709,7 +736,7 @@ $('step1').onsubmit=async e=>{e.preventDefault();
   $('bWa').href='https://wa.me/77754211121?text='+encodeURIComponent(`Здравствуйте! Бронь Mi Casa ${code}: ${fd(sel.a)} — ${fd(sel.b)}, ${money(sum)}. ${bk.name}, ${bk.phone}`);
   step(3);e.target.reset();sel.a=sel.b=null;cal();check();if(!API)renderAdmin()};
 $('again').onclick=()=>step(1);
-let topIn=true,bookIn=false;const stk=()=>$('sticky').classList.toggle('on',!topIn&&!bookIn);
+let topIn=true,bookIn=false;const stk=()=>{const on=!topIn&&!bookIn;$('sticky').classList.toggle('on',on);document.body.classList.toggle('stk',on)};
 new IntersectionObserver(([en])=>{topIn=en.isIntersecting;stk()}).observe($('top'));
 new IntersectionObserver(([en])=>{bookIn=en.isIntersecting;stk()},{rootMargin:'0px 0px -10% 0px'}).observe($('booking'));
 
@@ -812,7 +839,7 @@ async function adminLoad(){const r=await apiA({a:'list'});if(r&&r.ok){S.bookings
 $('lgF').onsubmit=async e=>{e.preventDefault();AKEY=$('lgK').value.trim();$('lgE').textContent='Проверяем…';const r=await adminLoad();if(r&&r.ok){sessionStorage.setItem('mc-key',AKEY);$('lg').classList.remove('on');$('lgE').textContent=''}else $('lgE').textContent='Неверный пароль'};
 $('lgX').onclick=()=>{$('lg').classList.remove('on');location.hash='top'};
 $('logout').onclick=()=>{AKEY='';sessionStorage.removeItem('mc-key');location.hash='top';pull()};
-function route(){const adm=location.hash==='#admin';$('site').hidden=adm;$('admin').hidden=!adm;
+function route(){const adm=location.hash==='#admin';$('site').hidden=adm;$('admin').hidden=!adm;$('waF').hidden=adm;
   if(adm&&API){$('reset').hidden=true;$('logout').hidden=false;if(!AKEY){S.bookings=[];renderAdmin();$('lg').classList.add('on');setTimeout(()=>$('lgK').focus(),50);return}adminLoad()}
   if(adm){renderAdmin();setTab(tab)}}
 $('toSite').onclick=()=>{location.hash='top'};
@@ -956,7 +983,7 @@ if(seen||location.hash==='#admin'){el.remove()}else{
 document.getElementById('introGo').onclick=close;document.getElementById('introSkip').onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')close()},{once:true});
 el.addEventListener('wheel',close,{passive:true});
-const autoT=setTimeout(close,reduce?3500:7000);
+const autoT=setTimeout(close,reduce?2500:3800);el.addEventListener('pointerdown',close);
 const LOGO=[[[192,636],[1063,636]],[[255,662],[255,487],[373,382],[668,416]],[[668,640],[668,375],[765,355],[765,437],[668,428]],[[762,636],[762,408],[998,437],[998,662]],[[822,636],[822,517],[873,517],[873,636]],[[920,636],[920,520],[968,523],[968,636]],[[300,636],[300,505],[378,462],[560,477],[560,636]],[[346,636],[346,510],[418,476],[418,655],[346,636]],[[418,655],[668,636]]];
 if(!window.THREE){el.classList.add('txt')}else try{
   fb.remove();
@@ -986,7 +1013,7 @@ if(!window.THREE){el.classList.add('txt')}else try{
   addEventListener('deviceorientation',e=>{if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}});
   const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(11,4.5/(Math.tan(19*Math.PI/180)*cam.aspect));cam.updateProjectionMatrix()});ro.observe(el);
   const t0=performance.now();let txt=false;
-  function frame(t){raf=requestAnimationFrame(frame);const s=reduce?99:(t-t0)/1000;
+  function frame(t){raf=requestAnimationFrame(frame);const s=reduce?99:(t-t0)/1000*1.6;
     strokes.forEach(o=>{const k=Math.min(1,Math.max(0,(s-o.delay)/o.dur));const e=1-(1-k)**3;o.g.setDrawRange(0,Math.floor(o.n*e/3)*3)});
     fl.material.opacity=Math.min(.03,Math.max(0,(s-1.8)*.05));
     if(!txt&&s>2.3){txt=true;el.classList.add('txt')}
