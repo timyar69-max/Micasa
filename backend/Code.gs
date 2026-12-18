@@ -110,9 +110,8 @@ function nextCode_(list) {
 const out_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 function doGet() {
-  // публично отдаём только цены и занятые даты — без имён и телефонов
-  const busy = all_().filter(x => x.st !== 'x' && x.out >= Y(new Date())).map(x => ({ in: x.in, out: x.out }));
-  return out_({ ok: true, rules: rules_(), busy });
+  // публично отдаём только цены: занятые даты и данные гостей не видны
+  return out_({ ok: true, rules: rules_() });
 }
 
 function doPost(e) {
@@ -135,12 +134,14 @@ function book_(b) {
   if (!b.name || !b.phone) return { ok: false, err: 'contact' };
   const r = rules_(), list = all_();
   if (nights_(b.in, b.out) < r.min || nights_(b.in, b.out) > 60) return { ok: false, err: 'dates' };
-  if (overlap_(list, b.in, b.out)) return { ok: false, err: 'busy' };
+  // даты гостям не раскрываем: заявку принимаем, а пересечение помечаем для владельца
+  const clash = list.filter(x => x.st !== 'x' && b.in < x.out && b.out > x.in).map(x => x.code);
   const day = Math.min(20, Number(b.day) || 0), guests = Math.min(12, Number(b.guests) || 0);
   const o = {
     id: 'w' + Date.now(), code: nextCode_(list), created: Utilities.formatDate(new Date(), 'Asia/Almaty', 'yyyy-MM-dd HH:mm'),
     st: 'new', in: b.in, out: b.out, name: b.name, phone: b.phone, mail: b.mail || '', guests, day,
-    sum: quote_(r, b.in, b.out, b.promo, day), paid: false, src: 'Сайт', note: b.note || ''
+    sum: quote_(r, b.in, b.out, b.promo, day), paid: false, src: 'Сайт',
+    note: (clash.length ? '⚠ ПЕРЕСЕКАЕТСЯ с ' + clash.join(', ') + '. ' : '') + (b.note || '')
   };
   SpreadsheetApp.getActive().getSheetByName(SH_B).appendRow(toRow_(o));
   notify_(o);
@@ -168,7 +169,7 @@ function notify_(o) {
   const money = v => Number(v).toLocaleString('ru-RU') + ' ₸';
   const txt = `Новая бронь Mi Casa ${o.code}\n${o.in} → ${o.out} (${nights_(o.in, o.out)} сут.)\n${o.name}, ${o.phone}\nНочью ${o.guests}, днём ${o.day}\nСумма: ${money(o.sum)}\n${o.note}`;
   const wa = 'https://wa.me/' + String(o.phone).replace(/\D/g, '');
-  try { const m = p.getProperty('NOTIFY_EMAIL'); if (m) MailApp.sendEmail(m, `Бронь ${o.code}: ${o.in} → ${o.out}, ${o.name}`, txt + `\n\nНаписать гостю: ${wa}\nТаблица: ${SpreadsheetApp.getActive().getUrl()}`); } catch (e) { }
+  try { const m = p.getProperty('NOTIFY_EMAIL'); if (m) MailApp.sendEmail(m, `${/ПЕРЕСЕКАЕТСЯ/.test(o.note) ? '⚠ ' : ''}Бронь ${o.code}: ${o.in} → ${o.out}, ${o.name}`, txt + `\n\nНаписать гостю: ${wa}\nТаблица: ${SpreadsheetApp.getActive().getUrl()}`); } catch (e) { }
   // Telegram (необязательно): свойства TG_TOKEN и TG_CHAT
   try {
     const t = p.getProperty('TG_TOKEN'), c = p.getProperty('TG_CHAT');

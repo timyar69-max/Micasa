@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MiCasa Residence</title>
-<meta name="description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки, Kaspi рассрочка.">
+<meta name="description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки.">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mi Casa">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://micasa-residence.netlify.app/">
 <meta property="og:title" content="Mi Casa — коттедж с бассейном и баней в Шымкенте">
-<meta property="og:description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки, Kaspi рассрочка.">
+<meta property="og:description" content="Коттедж «умный дом» в Шымкенте целиком для вашей компании: бассейн с подогревом, баня, чан, кинотеатр, PS5. До 12 гостей с ночёвкой. От 100 000 ₸ за сутки.">
 <meta property="og:image" content="https://micasa-residence.netlify.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -208,6 +208,7 @@ th{font-size:13px;color:var(--mut)}
 @media(max-width:760px){.ny{grid-template-columns:minmax(0,1fr)}.nyimg{aspect-ratio:4/5}}
 
 /* ===== lux theme (public site) ===== */
+.links .cta{background:#c9a45c;color:#0b0a09!important;padding:8px 16px;border-radius:999px;font-weight:700;opacity:1!important}
 nav{background:#0b0a09cc!important;border-bottom:1px solid #ffffff14!important;color:#efe8dc}
 nav .links a{color:#efe8dc}
 .lux{--bg:#0b0a09;--card:#151311;--ink:#efe8dc;--mut:#a39a8d;--line:#2a2622;--terra:#efe8dc;--terra2:#fff;--on:#0b0a09;color-scheme:dark;background:#0b0a09;color:var(--ink);position:relative;isolation:isolate}
@@ -301,7 +302,7 @@ nav .links a{color:#efe8dc}
     <a class="h" href="#newyear" id="navNY">Новый год</a>
     <a class="h" href="#rules">Правила</a>
     <a class="h" href="#booking">Бронирование</a>
-    <a href="#admin">Кабинет владельца</a>
+    <a class="cta" href="#booking">Забронировать</a>
   </div>
 </div></nav>
 
@@ -394,7 +395,7 @@ nav .links a{color:#efe8dc}
         <button class="ghost" id="nm" aria-label="Следующий месяц">→</button>
       </div>
       <div class="cal" id="cal"></div>
-      <p class="mut sm" style="margin:10px 0 0">Цена дня — в тыс. ₸. Зачёркнутые дни заняты.</p>
+      <p class="mut sm" style="margin:10px 0 0">Цена дня — в тыс. ₸. Владелец подтвердит даты в WhatsApp.</p>
     </div>
     <div class="panel">
       <form id="step1">
@@ -412,7 +413,7 @@ nav .links a{color:#efe8dc}
       </form>
       <div id="step3" hidden class="done">
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#3f7d52"/><path d="m19 33 9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-        <h3>Бронь принята</h3>
+        <h3>Заявка отправлена</h3>
         <div class="code" id="bCode"></div>
         <p class="mut" id="bDone"></p>
         <a class="btn" id="bWa" target="_blank" rel="noopener" href="https://wa.me/77754211121" style="margin-top:12px;display:inline-flex">Написать в WhatsApp</a>
@@ -446,7 +447,6 @@ nav .links a{color:#efe8dc}
 <footer class="band"><div class="wrap">
   <div><div class="logo" style="margin-bottom:8px">MI <b>CASA</b></div><p class="sm mut">Аренда дома посуточно · Шымкент</p></div>
   <div class="sm"><a href="tel:+77754211121">+7 775 421 11 21</a> · <a href="https://wa.me/77754211121">WhatsApp</a><br><a href="https://www.instagram.com/micasa_residence">Instagram</a> · <a href="https://2gis.kz/shymkent/firm/70000001081871449">2ГИС</a></div>
-  <div class="sm mut">Оплата: Kaspi рассрочка, Kaspi RED</div>
 </div></footer>
 <a class="waf" id="waF" href="https://wa.me/77754211121?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20Mi%20Casa.%20%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%20%D0%BD%D0%B0%20%D0%B4%D0%B0%D1%82%D1%8B%3A%20" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
 <div class="sticky" id="sticky"><span class="sm"><b id="stP"></b> / сутки</span><a href="#booking"><button class="pri">Забронировать</button></a></div>
@@ -581,7 +581,7 @@ const API=(window.MICASA_API||'').trim();let AKEY=API?(sessionStorage.getItem('m
 if(API)S.bookings=[];
 const save=()=>{if(API)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const api=async d=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});return r.json()};
-async function pull(){if(!API)return;try{const r=await (await fetch(API)).json();if(r.ok){Object.assign(S.rules,r.rules);if(!AKEY)S.bookings=r.busy.map((b,i)=>({id:'p'+i,in:b.in,out:b.out,st:'ok'}));renderSite();cal();check();summary()}}catch(e){}}
+async function pull(){if(!API)return;try{const r=await (await fetch(API)).json();if(r.ok){Object.assign(S.rules,r.rules);if(!AKEY)S.bookings=[];renderSite();cal();check();summary()}}catch(e){}}
 const money=v=>Math.round(v).toLocaleString('ru-RU')+' '+S.rules.cur;
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)};
 
@@ -622,9 +622,9 @@ function nextFree(n){for(let i=1;i<120;i++){const a=ymd(add(today,i)),b=ymd(add(
 
 let sel={a:null,b:null},view=new Date(today.getFullYear(),today.getMonth(),1);
 $('fIn').min=T;$('fOut').min=ymd(add(today,1));
-{const nf=nextFree(3);if(nf){$('fIn').value=nf[0];$('fOut').value=nf[1]}}
+$('fIn').value=ymd(add(today,7));$('fOut').value=ymd(add(today,10));
 
-function facts(){$('facts').innerHTML=[['от '+money(S.rules.wd),'за сутки'],[R().bedrooms,'спальни · '+R().beds+' мест'],['до '+R().dayGuests,'гостей днём'],['Kaspi','рассрочка']].map(([b,s])=>`<div><b>${esc(b)}</b>${s}</div>`).join('');$('stP').textContent='от '+money(S.rules.wd);promoUI()}
+function facts(){$('facts').innerHTML=[['от '+money(S.rules.wd),'за сутки'],[R().bedrooms,'спальни · '+R().beds+' мест'],['до '+R().dayGuests,'гостей днём'],['Бассейн','с подогревом']].map(([b,s])=>`<div><b>${esc(b)}</b>${s}</div>`).join('');$('stP').textContent='от '+money(S.rules.wd);promoUI()}
 const reels=()=>MEDIA.filter(m=>m.kind==='video'),photos=()=>MEDIA.filter(m=>m.kind==='image');
 let VIEW=[],vi=0,cat='all';
 const NY=today.getMonth()===11||(today.getMonth()===0&&today.getDate()<=14);
@@ -681,7 +681,7 @@ function cal(){
   $('mTitle').textContent=MON[view.getMonth()]+' '+view.getFullYear();
   let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="dn">${d}</div>`).join('');
   const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)h+='<div></div>';
-  for(let d=new Date(view);d.getMonth()===view.getMonth();d=add(d,1)){const s=ymd(d),past=s<T,bz=busy(s);
+  for(let d=new Date(view);d.getMonth()===view.getMonth();d=add(d,1)){const s=ymd(d),past=s<T,bz=false;
     const cls=(sel.a===s||sel.b===s)?'edge':(sel.a&&sel.b&&s>sel.a&&s<sel.b?'in':'');
     const dis=past||(bz&&!(sel.a&&!sel.b&&s>sel.a));
     h+=`<button data-d="${s}" class="${cls}" ${dis?'disabled':''}>${d.getDate()}<small>${past||bz?'':Math.round(nightPrice(s)/1000)}</small></button>`}
@@ -702,8 +702,7 @@ function check(){const a=$('fIn').value,b=$('fOut').value,g=+$('fG').value,m=$('
   if(!(a&&b&&b>a)){m.textContent='';return}
   if(g>R().guests){m.textContent=`С ночёвкой — до ${R().guests} гостей`;return}
   if(nights(a,b)<S.rules.min){m.textContent=`Минимальный срок — ${S.rules.min} сут.`;return}
-  if(free(a,b)){m.textContent=`Свободно: ${fd(a)} — ${fd(b)}, ${money(quote(a,b).tot)} за ${nights(a,b)} сут.`;return true}
-  const nf=nextFree(nights(a,b));m.textContent='Эти даты заняты'+(nf?`. Ближайшие свободные: ${fd(nf[0])} — ${fd(nf[1])}`:'');}
+  m.textContent=`${fd(a)} — ${fd(b)}: ${money(quote(a,b).tot)} за ${nights(a,b)} сут.`;return true}
 
 document.addEventListener('click',e=>{
   const v=e.target.closest('[data-view]');if(v){openView(v.dataset.view);return}
@@ -711,7 +710,6 @@ document.addEventListener('click',e=>{
   if(e.target.id==='galMore'){openView('g:'+PH[0].f);return}
   const d=e.target.closest('[data-d]');if(d){const s=d.dataset.d;
     if(!sel.a||sel.b||s<=sel.a){sel.a=s;sel.b=null}
-    else if(!free(sel.a,s)){toast('В этом диапазоне есть занятые дни');sel.a=s;sel.b=null}
     else if(nights(sel.a,s)<S.rules.min){toast(`Минимальный срок — ${S.rules.min} сут.`);return}
     else sel.b=s;cal();}
 });
@@ -722,18 +720,17 @@ $('gCnt').innerHTML=Array.from({length:12},(_,i)=>`<option${i===5?' selected':''
 $('finder').onsubmit=e=>{e.preventDefault();if(check()){sel.a=$('fIn').value;sel.b=$('fOut').value;$('gCnt').value=$('fG').value;view=new Date(parse(sel.a).getFullYear(),parse(sel.a).getMonth(),1);step(1);cal();$('booking').scrollIntoView({behavior:'smooth'})}};
 ['fIn','fOut','fG'].forEach(i=>$(i).onchange=check);
 $('step1').onsubmit=async e=>{e.preventDefault();
-  if(!free(sel.a,sel.b)){toast('Даты только что заняли — выберите другие');step(1);cal();return}
   const q=quote(sel.a,sel.b,$('promo').value,+$('gCnt').value);
   const bk={name:$('gName').value.trim(),phone:$('gPhone').value.trim(),mail:'',guests:+$('gCnt').value,day:+$('gCnt').value,in:sel.a,out:sel.b,promo:$('promo').value,note:'Гостей: '+$('gCnt').value};
   let code,sum=Math.round(q.tot);
   if(API){const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Отправляем…';
     try{const r=await api({a:'book',b:{...bk,hp:$('gHp').value}});
-      if(!r.ok){toast(r.err==='busy'?'Эти даты только что заняли — выберите другие':'Не получилось отправить — напишите нам в WhatsApp');if(r.err==='busy'){await pull();step(1)}return}
+      if(!r.ok){toast('Не получилось отправить — напишите нам в WhatsApp');return}
       code=r.code;sum=r.sum||sum;S.bookings.push({id:'p'+Date.now(),in:bk.in,out:bk.out,st:'new'});
     }catch(er){toast('Нет связи — напишите нам в WhatsApp: +7 775 421 11 21');return}
     finally{btn.disabled=false;btn.textContent='Забронировать'}}
   else{code='MC'+(2000+S.bookings.length);S.bookings.push({id:'w'+Date.now(),code,...bk,sum,paid:false,st:'new',src:'Сайт'});save()}
-  $('bCode').textContent=code;$('bDone').textContent=`${fd(sel.a)} — ${fd(sel.b)}, итого ${money(sum)}. Заявка у владельца — нажмите кнопку ниже и отправьте её в WhatsApp, так подтвердим быстрее.`;
+  $('bCode').textContent=code;$('bDone').textContent=`${fd(sel.a)} — ${fd(sel.b)}, итого ${money(sum)}. Владелец проверит даты и подтвердит бронь — нажмите кнопку ниже и отправьте заявку в WhatsApp, так быстрее.`;
   $('bWa').href='https://wa.me/77754211121?text='+encodeURIComponent(`Здравствуйте! Бронь Mi Casa ${code}: ${fd(sel.a)} — ${fd(sel.b)}, ${money(sum)}. ${bk.name}, ${bk.phone}`);
   step(3);e.target.reset();sel.a=sel.b=null;cal();check();if(!API)renderAdmin()};
 $('again').onclick=()=>step(1);
@@ -837,11 +834,20 @@ $('reset').onclick=()=>{S=seed();save();prices();renderAdmin();renderSite();cal(
 
 async function apiA(d){try{const r=await api({...d,key:AKEY});if(r.err==='auth'){AKEY='';sessionStorage.removeItem('mc-key');$('lg').classList.add('on');return null}return r}catch(e){toast('Нет связи с таблицей');return null}}
 async function adminLoad(){const r=await apiA({a:'list'});if(r&&r.ok){S.bookings=r.bookings;Object.assign(S.rules,r.rules);renderAdmin();setTab(tab);cal()}return r}
-$('lgF').onsubmit=async e=>{e.preventDefault();AKEY=$('lgK').value.trim();$('lgE').textContent='Проверяем…';const r=await adminLoad();if(r&&r.ok){sessionStorage.setItem('mc-key',AKEY);$('lg').classList.remove('on');$('lgE').textContent=''}else $('lgE').textContent='Неверный пароль'};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const demoOk=()=>sessionStorage.getItem('mc-demo-ok')==='1';
+function adminOpen(){$('admin').hidden=false;$('lg').classList.remove('on');$('lgE').textContent='';$('lgK').value=''}
+$('lgF').onsubmit=async e=>{e.preventDefault();
+  if(!API){const ok=window.MICASA_ADMIN_HASH&&await sha($('lgK').value.trim())===window.MICASA_ADMIN_HASH;
+    if(ok){sessionStorage.setItem('mc-demo-ok','1');adminOpen();renderAdmin();setTab(tab)}else $('lgE').textContent='Неверный пароль';return}
+  AKEY=$('lgK').value.trim();$('lgE').textContent='Проверяем…';const r=await adminLoad();if(r&&r.ok){sessionStorage.setItem('mc-key',AKEY);adminOpen()}else $('lgE').textContent='Неверный пароль'};
 $('lgX').onclick=()=>{$('lg').classList.remove('on');location.hash='top'};
-$('logout').onclick=()=>{AKEY='';sessionStorage.removeItem('mc-key');location.hash='top';pull()};
+$('logout').onclick=()=>{AKEY='';sessionStorage.removeItem('mc-key');sessionStorage.removeItem('mc-demo-ok');location.hash='top';pull()};
 function route(){const adm=location.hash==='#admin';$('site').hidden=adm;$('admin').hidden=!adm;$('waF').hidden=adm;
-  if(adm&&API){$('reset').hidden=true;$('logout').hidden=false;if(!AKEY){S.bookings=[];renderAdmin();$('lg').classList.add('on');setTimeout(()=>$('lgK').focus(),50);return}adminLoad()}
+  $('logout').hidden=false;
+  if(adm&&!(API?AKEY:demoOk())){$('admin').hidden=true;if(API)S.bookings=[];$('lg').classList.add('on');setTimeout(()=>$('lgK').focus(),50);return}
+  if(!adm)$('lg').classList.remove('on');
+  if(adm&&API){$('reset').hidden=true;adminLoad()}
   if(adm){renderAdmin();setTab(tab)}}
 $('toSite').onclick=()=>{location.hash='top'};
 addEventListener('hashchange',route);

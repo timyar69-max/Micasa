@@ -9,3 +9,7 @@ window.MICASA_API = '';
 // Пример: { kind: 'video', src: 'video/obzor-1.mp4', cap: 'Обзор резиденции', hero: true },
 window.MICASA_MEDIA = [
 ];
+
+// Пароль кабинета в демо-режиме (пока таблица не подключена) — SHA-256 от пароля.
+// Когда подключена таблица, пароль проверяет сервер (свойство ADMIN_KEY), а эта строка не нужна.
+window.MICASA_ADMIN_HASH = 'e13a5799866dd46173af78d30cff3e1e543d1c0f5b74ff5663c83fec5a04355d';
